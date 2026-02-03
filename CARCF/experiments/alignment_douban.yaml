@@ -1,0 +1,26 @@
+# generate output dir.
+MODEL_NAME: alignment
+DATASET_NAME: douban_unsup_sinkhorn_baseline_layer
+
+# experiment setting.
+MODULE: GSSL.alignment
+DATASET_FULL_NAME: DOUBAN
+DATASET_PATH: ./data/DOUBAN
+# PRETRAINED_PATH: /home/user/bi-ea/output/alignment_douban_unsup_sinkhorn_baseline_relu/params/params_1426.pt
+RANDOM_SEED: 9876
+STATISTIC_STEP: 25
+
+GPUS:
+ - 0
+
+
+TRAIN:
+  START_EPOCH: 0
+  NUM_EPOCHS: 2000
+  # learning rate
+  LR: 1.0e-3
+  MOMENTUM: 0.9
+  LR_DECAY: 0.1
+  LR_STEP:  # (in epochs)
+    - 9
+  LOSS_FUNC_MODE: L2L

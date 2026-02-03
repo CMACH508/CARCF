@@ -1,0 +1,27 @@
+# generate output dir.
+MODEL_NAME: alignment
+DATASET_NAME: dbp15k_unsup_glove_sinkhorn_iteration_glove
+
+
+# experiment setting.
+MODULE: GSSL.alignment
+DATASET_FULL_NAME: DBP15K
+DATASET_PATH: ./data/DBP15K_SEU
+# PRETRAINED_PATH:  output/alignment_dbp15k_unsup_baseline_glove/ja_en/params/params_0951.pt
+RANDOM_SEED: 9876
+STATISTIC_STEP: 25
+
+GPUS:
+ - 0
+
+TRAIN:
+  START_EPOCH: 0
+  NUM_EPOCHS: 2000
+  # learning rate
+  LR: 1.0e-3
+  MOMENTUM: 0.9
+  LR_DECAY: 0.1
+  LR_STEP:  # (in epochs)
+    - 9
+  LOSS_FUNC_MODE: L2L
+  

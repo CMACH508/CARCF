@@ -1,0 +1,24 @@
+# generate output dir.
+MODEL_NAME: alignment
+DATASET_NAME: dwy100k_unsup_baseline
+
+# experiment setting.
+MODULE: GSSL.alignment
+DATASET_FULL_NAME: DWY100K
+DATASET_PATH: ./data/DWY100K
+
+RANDOM_SEED: 9876
+STATISTIC_STEP: 25
+
+GPUS:
+ - 0
+
+TRAIN:
+  START_EPOCH: 0
+  NUM_EPOCHS: 500
+  # learning rate
+  LR: 1.0e-3
+  MOMENTUM: 0.9
+  LR_DECAY: 0.1
+  LR_STEP:  # (in epochs)
+    - 9
